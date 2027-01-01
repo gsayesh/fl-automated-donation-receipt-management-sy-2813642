@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donation Receipt Book: 80G donation receipts as PDF, digitally signed with your DSC</title>
+<meta name="description" content="A working web application that turns ten input fields into a numbered A4 donation receipt PDF and signs it with your digital signature certificate (DSC) from eMudhra or any CA licensed in India, with one continuous AB-DN-0001 series, dashboard, search, Excel export, admin settings and backup.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+<script defer src="vendor/jspdf.umd.min.js"></script>
+<script defer src="assets/fonts.js"></script>
+<script defer src="assets/samples.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/sign.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+
+<div id="tour">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#receipt"><img src="assets/favicon.svg" alt="" width="30" height="30"><span>Donation Receipt Book</span></a>
+      <nav aria-label="Sections">
+        <a href="#receipt">Receipt</a><a href="#sign">Digital signature</a><a href="#numbering">Numbering</a><a href="#dashboard">Dashboard</a><a href="#records">Records</a><a href="#settings">Settings</a><a href="#proposal">Proposal</a>
+      </nav>
+      <a class="btn pri" href="#/dashboard">Open the full app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="receipt">
+      <div class="wrap">
+        <div class="nr" id="hero-mount">
+          <div class="nr-l">
+            <div id="hero-intro">
+              <span class="eyebrow">Working demo with sample data</span>
+              <h1>Type the donation once.<br><em>Sign it with your DSC.</em></h1>
+              <p class="lead">Ten fields in, one numbered A4 PDF out, signed with the digital signature certificate on your USB token, from eMudhra or any licensed CA. This form is live: press Generate.</p>
+            </div>
+            <noscript><p class="lead">Please turn on JavaScript to use the live form. The receipt on this page is a real PDF page produced by the application.</p></noscript>
+          </div>
+          <div class="nr-r">
+            <div class="sheet-tag"><i></i><span>A4 receipt, exactly as the PDF</span></div>
+            <div class="sheet"><img src="assets/receipt-poster.webp" width="744" height="1052" alt="Donation receipt AB-DN-0187 of Demo Charitable Trust for ₹2,51,000, with 80G declaration and the box for the digital signature of the authorised signatory"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="sign">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <div><span class="eyebrow">Digital signature (DSC)</span><h2>Your certificate signs the PDF. Not a picture of a signature.</h2></div>
+          <p class="lead">Use the Class 3 DSC on your USB token, from eMudhra, (n)Code, Capricorn or any other Certifying Authority licensed by the CCA. Sign a receipt as you issue it, or all waiting receipts with one PIN. Try it here with a test certificate.</p>
+        </div>
+        <div class="frame rv"><div class="frame-bar"><i></i><i></i><i></i><b>Digital signature</b><span>live, with a test certificate</span></div><div class="frame-body" data-mount="sign"></div></div>
+        <div class="ways">
+          <article class="pc rv"><span class="q">USB token</span><h3>Inside the application</h3><p>A small helper on the PC with the token connects it to the application. You choose your certificate, and the PIN is typed in the window of the token. Works for one receipt or a whole batch.</p></article>
+          <article class="pc rv"><span class="q">Certificate file</span><h3>A .pfx or .p12 file</h3><p>Opened in your browser with its password, used to sign, and forgotten when you close the page. Neither the file nor the password is sent to the server.</p></article>
+          <article class="pc rv"><span class="q">Adobe Acrobat Reader</span><h3>Nothing to install</h3><p>Download the receipt with its signature field ready, click the field in Adobe Reader, choose your DSC, and bring the signed file back into the records.</p></article>
+          <article class="pc rv"><span class="q">After signing</span><h3>One file, never touched again</h3><p>The signed PDF is stored exactly as it was signed. Every later download is the same file. Change one digit in it and the check says so.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="numbering">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <div><span class="eyebrow">Receipt numbers</span><h2>One series for every bank and every type.</h2></div>
+          <p class="lead">The two codes say where the money came in and what it is for. The four digits belong to the whole receipt book: they go up by one with every receipt and never start again.</p>
+        </div>
+        <div class="series" id="series">
+          <div class="chip"><div class="n">AB-DN-<span>0001</span></div><p><b>Axis Bank</b>General Donation</p></div>
+          <div class="chip"><div class="n">IB-DN-<span>0002</span></div><p><b>IDFC Bank</b>General Donation</p></div>
+          <div class="chip"><div class="n">CH-CP-<span>0003</span></div><p><b>Cash</b>Corpus Donation</p></div>
+          <div class="chip"><div class="n">AB-CP-<span>0004</span></div><p><b>Axis Bank</b>Corpus Donation</p></div>
+          <div class="chip next"><div class="n">Next: <span>0187</span></div><p><b>Whatever comes in</b>the same series continues</p></div>
+        </div>
+        <div class="rules">
+          <div class="rule rv">
+            <h3>The rules of the brief, kept exactly</h3>
+            <ul class="ticks">
+              <li>The serial is taken inside one database transaction at the moment of saving, never in the browser.</li>
+              <li>It never restarts for a bank, a donation type or a new year.</li>
+              <li>A cancelled receipt keeps its number. Nothing is deleted, nothing is reused.</li>
+              <li>After 9999 the series simply continues with 10000.</li>
+            </ul>
+          </div>
+          <div class="rule rv">
+            <h3>Tested with many users saving at once</h3>
+            <div class="proof">
+              <div><b>200</b><span>receipts submitted at the same instant by 5 signed-in users</span></div>
+              <div><b>4 × 50</b><span>more from 4 separate server processes on one database</span></div>
+              <div><b>0</b><span>duplicate numbers</span></div>
+              <div><b>0</b><span>gaps in the series</span></div>
+            </div>
+          </div>
+          <div class="rule rv">
+            <h3>Codes in use</h3>
+            <table class="codes" id="codes"><tbody>
+              <tr><td>AB</td><td>Axis Bank</td></tr><tr><td>IB</td><td>IDFC Bank</td></tr><tr><td>CH</td><td>Cash</td></tr><tr><td>DN</td><td>General Donation</td></tr><tr><td>CP</td><td>Corpus Donation</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="dashboard">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <div><span class="eyebrow">Dashboard</span><h2>Total donations and receipts, at a glance.</h2></div>
+          <p class="lead">Totals for all time, for the financial year (April to March) and for the current month, split by bank and by nature of donation. Every figure is counted from the stored receipts.</p>
+        </div>
+        <div class="frame rv"><div class="frame-bar"><i></i><i></i><i></i><b>Dashboard</b><span>live, sample data</span></div><div class="frame-body" data-mount="dashboard"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="records">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <div><span class="eyebrow">Records</span><h2>Find any receipt in seconds. Reprint it in one click.</h2></div>
+          <p class="lead">Search by receipt number, donor name, PAN or date. Filter by bank, category, date range and signature, then export exactly what you see to Excel, with a summary sheet and a sheet in Form 10BD column order.</p>
+        </div>
+        <div class="frame rv"><div class="frame-bar"><i></i><i></i><i></i><b>Records</b><span>click a row to open the receipt</span></div><div class="frame-body" data-mount="records"></div></div>
+      </div>
+    </section>
+
+    <section class="sec alt" id="settings">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <div><span class="eyebrow">Admin settings</span><h2>Your details, your logo, your banks. No developer needed.</h2></div>
+          <p class="lead">Change the organisation details, logo, 80G wording and receipt colour, and watch the receipt follow. Register the DSC of your signatory. Add a bank account, a payment mode or a donation category with its own code. Users, backup and restore are here too.</p>
+        </div>
+        <div class="frame rv"><div class="frame-bar"><i></i><i></i><i></i><b>Settings</b><span>admin only</span></div><div class="frame-body" data-mount="settings"></div></div>
+      </div>
+    </section>
+
+    <section class="sec" id="proposal">
+      <div class="wrap">
+        <div class="sec-h rv">
+          <div><span class="eyebrow">Proposal</span><h2>The five answers you asked for.</h2></div>
+          <p class="lead">This is not a mockup. Everything above runs, and the same code ships as a Node.js application with a database, secure login and server-side PDF.</p>
+        </div>
+        <div class="prop">
+          <article class="pc rv"><span class="q">1. Technology stack</span><h3>Node.js, Express, SQLite</h3><ul>
+            <li>Node.js 22 with an Express API; the database is one SQLite file, so a backup is one file (MySQL on request)</li>
+            <li>Plain HTML, CSS and JavaScript front end, no build step</li>
+            <li>PDF drawn as real text and lines, signed in the standard PDF signature format (PKCS#7, SHA-256)</li>
+            <li>Runs on a VPS, in Docker or on an office PC</li></ul></article>
+          <article class="pc rv"><span class="q">2. Timeline</span><h3>3 working days after award</h3><ul>
+            <li>Day 1: receipt matched to your existing one (layout, logo, colours, 80G wording)</li>
+            <li>Day 2: your banks, users, opening serial and your DSC token, test round with your staff</li>
+            <li>Day 3: deployment, source code and user guide handed over</li></ul></article>
+          <article class="pc rv"><span class="q">3. Total cost</span><h3>₹3,000, the contest prize</h3><ul>
+            <li>Complete source code with full ownership rights</li>
+            <li>Digital signature, matching your receipt and deployment included</li>
+            <li>No licence fee, no monthly fee. Hosting or a domain, if you want it online, is paid to your provider</li></ul></article>
+          <article class="pc rv"><span class="q">4. Similar work</span><h3>This working build</h3>
+            <p>Other clients' systems are private, so the example is the application itself: open it, issue a receipt, download the PDF and the Excel file. The source code is linked in the entry.</p></article>
+          <article class="pc rv"><span class="q">5. Support</span><h3>30 days of free fixes</h3><ul>
+            <li>Any bug fixed free for 30 days after handover</li>
+            <li>Help with installation, the token and the first backup</li>
+            <li>Receipt design revised until it matches yours</li>
+            <li>Later features quoted before work starts</li></ul></article>
+        </div>
+        <div class="after">
+          <article class="pc rv"><span class="q">What I need from you</span><h3>Five things, then it is yours</h3><ul>
+            <li>The existing receipt the brief mentions, as a PDF or a clear photo (it was not attached to the contest page)</li>
+            <li>Logo file, registered name and address, PAN and registration numbers</li>
+            <li>The exact 80G wording with approval number, date and validity</li>
+            <li>The signatory's name and designation, and 15 minutes at the PC with the DSC token to connect it together. The token and its PIN stay with you</li>
+            <li>The last serial used on paper, if the series should continue from there</li></ul></article>
+          <article class="pc rv"><span class="q">Your brief, point by point</span><h3>Sections 1 to 7, all built</h3><ul class="ticks brief">
+            <li>1. All ten input fields, with PAN, mobile and email checks</li>
+            <li>2. AB-DN-0001 format, one continuous serial, no duplicates</li>
+            <li>3. A4 PDF with logo, 80G block, amount in figures and words, digitally signed with your DSC; download and print</li>
+            <li>4. Dashboard, stored records, search, filters, reprint, Excel export</li>
+            <li>5. Secure login, admin and operator roles, backup and restore, safe when several users save at once</li>
+            <li>6. New banks, modes and categories added from Settings</li>
+            <li>7. Source code, deployment files, README and user guide</li></ul></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Demo with sample data. The organisation, donors and approval numbers shown are placeholders.</span>
+      <span>Changes you make here are kept in this browser only.</span>
+      <button type="button" id="reset">Reset demo data</button>
+    </div>
+  </footer>
+</div>
+
+<div id="login" hidden>
+  <form class="card login" novalidate>
+    <img src="assets/favicon.svg" alt="" width="54" height="54">
+    <h1>Sign in</h1>
+    <p class="mut" id="login-org">Donation Receipt Book</p>
+    <label class="f"><span class="lb">Username</span><input name="username" autocomplete="username" required></label>
+    <label class="f"><span class="lb">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn pri" type="submit">Sign in</button>
+    <p class="er0" role="alert"></p>
+    <p class="note" id="login-note"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside class="side">
+    <div class="org"><img id="side-logo" src="assets/favicon.svg" alt=""><b><span id="side-name">Donation Receipt Book</span><small>Donation receipts</small></b></div>
+    <nav id="side-nav" aria-label="Main"></nav>
+    <div class="who"><b id="who-name"></b><span id="who-role"></span><button class="out" type="button" id="signout"></button></div>
+  </aside>
+  <div class="main">
+    <div class="demo-bar" id="demo-bar" hidden><span>Demo mode: sample data, stored in this browser only.</span><a href="#receipt">Back to the tour</a></div>
+    <div class="main-h"><h1 id="view-title"></h1><span class="sp"></span><button class="btn pri" type="button" id="quick-new"></button></div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<div id="modal" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+<div id="print"></div>
+</body>
+</html>
